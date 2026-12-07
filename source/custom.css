@@ -1,0 +1,101 @@
+/*-- scss:rules --*/
+
+.ty-table-edit {
+    margin-top: -1rem !important;
+}
+
+/* Target Bootstrap tables in Quarto */
+#quarto-document-content .table,
+.table {
+    margin-top: 1rem;
+    word-break: initial;
+    background-color: #fff;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+#quarto-document-content .table tr,
+.table tr {
+    border-top: .1em solid #dee2e6;
+    margin: 0;
+    padding: 0;
+}
+
+#quarto-document-content .table th,
+.table th {
+    font-weight: bold;
+    border: .1em solid #dee2e6;
+    border-bottom: 0;
+    margin: 0;
+    padding: 6px 13px;
+}
+
+#quarto-document-content .table td,
+.table td {
+    border: .1em solid #dee2e6;
+    margin: 0;
+    padding: 6px 13px;
+}
+
+#quarto-document-content .table thead,
+.table thead {
+    background-color: #f8f9fa;
+}
+
+#quarto-document-content .table tr.odd,
+.table tr.odd,
+#quarto-document-content .table tr:nth-child(2n),
+.table tr:nth-child(2n) {
+    background-color: #f8f9fa;
+}
+
+#quarto-document-content .table tr th:first-child,
+#quarto-document-content .table tr td:first-child,
+.table tr th:first-child,
+.table tr td:first-child {
+    margin-top: 0;
+}
+
+#quarto-document-content .table tr th:last-child,
+#quarto-document-content .table tr td:last-child,
+.table tr th:last-child,
+.table tr td:last-child {
+    margin-bottom: 0;
+}
+
+/* Required css to make the rows rounded */
+#quarto-document-content .table th:first-child,
+#quarto-document-content .table td:first-child,
+.table th:first-child,
+.table td:first-child {
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
+#quarto-document-content .table th:last-child,
+#quarto-document-content .table td:last-child,
+.table th:last-child,
+.table td:last-child {
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+#quarto-document-content .table tr:first-child th:first-child,
+.table tr:first-child th:first-child {
+    border-top-left-radius: 5px;
+}
+
+#quarto-document-content .table tr:first-child th:last-child,
+.table tr:first-child th:last-child {
+    border-top-right-radius: 5px;
+}
+
+#quarto-document-content .table tr:last-child td:first-child,
+.table tr:last-child td:first-child {
+    border-bottom-left-radius: 5px;
+}
+
+#quarto-document-content .table tr:last-child td:last-child,
+.table tr:last-child td:last-child {
+    border-bottom-right-radius: 5px;
+}

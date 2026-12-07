@@ -1,0 +1,200 @@
+---
+title: "<img src='https://altair-viz.github.io/_static/altair-logo-light.png' style='zoom:25%;'> Vega-Altair v6 CHEATSHEET"
+author: '<b style=" color:white;solid; background:firebrick; border-radius:2px;padding: 1px" >R</b>eset<b style="color:white; background:seagreen; border-radius:2px;padding: 1px" >L</b>ab'
+date: 06.09.2026
+abstract: |
+  *Ключевая идея заключается в том, что вы объявляете связи между **столбцами данных** и визуальными **каналами кодирования**, такими как ось x, ось y и цвет. Остальные детали графика обрабатываются автоматически. Основываясь на этой декларативной системе, можно создавать удивительный спектр графиков — от простых до сложных — используя краткий синтаксис.*
+copyright: '© 2026 ResetLab. Все права защищены.'
+lang: ru-RU
+number-sections: false
+page-layout: full
+execute:
+    echo: false
+    warning: false
+comments:
+  hypothesis: 
+    theme: clean
+format: 
+  html:
+    toc: true
+    html-math-method: katex
+    theme: [default, custom.scss]
+    embed-resources: true
+    df-print: paged
+    mermaid:
+      theme: default
+---
+:::: {.columns}
+:::{.column width="50%"}
+```{python}
+#| echo: true
+#| eval: false
+import altair as alt
+
+from vega_datasets import data
+cars = data.cars()
+
+alt.Chart(cars).mark_point().encode(
+    x='Horsepower',
+    y='Miles_per_Gallon',
+    color='Origin',
+).interactive()
+```
+
+:::
+:::{.column width="5%"}
+
+:::
+:::{.column width="45%" .teaser-chart}
+```{python}
+#| echo: false
+
+import altair as alt
+
+from vega_datasets import data
+cars = data.cars()
+
+alt.Chart(cars).mark_point().encode(
+    x='Horsepower',
+    y='Miles_per_Gallon',
+    color='Origin',
+).interactive().properties(width=400, height=200)
+```
+
+:::
+::::
+---
+
+:::: {.cheatsheet-grid}
+
+::: {}
+::: {.cheatsheet-card}
+#### <img src='img/bike-svgrepo-com.svg' style='zoom:3%; padding-bottom:2px;'> Основы и создание графиков
+**Инициализация:** `alt.Chart(df).mark_*().encode()` — где `df` — Pandas или Polars DataFrame
+
+Altair v5+ может автоматически определять типы данных pandas, но для надёжности лучше указывать их явно. **Основные типы данных:**   
+- `:Q` Количественный (числовой)   
+- `:N` Номинальный (неупорядоченный категориальный)   
+- `:O` Порядковый (упорядоченный категориальный)   
+- `:T` Временной (дата/время)   
+- `:G` Geojson (географические формы)   
+:::
+
+::: {.cheatsheet-card}
+#### <img src='img/mark-pen-svgrepo-com.svg' style='zoom:3%; padding-bottom:2px'> Маркеры
+
+**Базовые:** `.mark_point()`  `.mark_line()`  `.mark_bar()`  `.mark_area()`  `.mark_tick()`
+
+**Продвинутые:** `.mark_circle()`  `.mark_square()`  `.mark_text()`  `.mark_rect()`
+
+**Статистические:** `.mark_boxplot()`  `.mark_errorbar()`  `.mark_errorband()`
+
+**Общие свойства маркеров**
+
+- `color` или `fill` / `stroke` — цвет заливки или контура
+- `opacity` — прозрачность (от 0 до 1)
+- `strokeWidth` — толщина границы
+- `size` — размер маркера (площадь для кругов, ширина для столбцов)
+
+**Свойства конкретных маркеров**
+
+- **Text:** `align`, `baseline`, `font`, `fontSize`, `fontWeight`
+- **Line:** `interpolate` (напр., `'monotone'`), `tension`
+- **Bar:** `orientation` (напр., `'horizontal'` или `'vertical'`), `cornerRadius`
+:::
+:::
+
+::: {}
+::: {.cheatsheet-card}
+#### <img src='img/brush-2-svgrepo-com.svg' style='zoom:3%; padding-bottom:2px'> Кодирование и эстетика
+Указывается внутри `.encode()`:
+
+**Оси:** `x='col:Q'`, `y='col:N'`
+
+**Группировка:** `color`  `shape`  `size`  `detail`  `opacity`
+
+**Настройщики:** `alt.X('col:Q', axis=alt.Axis(), title="Title", bin=alt.Bin(), scale=alt.Scale(), stack=True)` — то же для других осей и группировки. `stack` принимает `True`, `False`, `'zero'`, `'normalize'`, `'center'`
+
+**Фасетирование (в строке):** `row='col:N'`, `column='col:N'`
+
+**Подсказка:** `tooltip = alt.Tooltip('col:Q')`
+
+**Текст:** `.mark_text(text='col:N')`
+
+**Сортировка:** `sort='-x'`  `sort=alt.EncodingSortField()`  `order`
+
+**Агрегация (в строке):** `y='mean(col):Q'` или `alt.Y('col', aggregate='mean')`
+:::
+::: {.cheatsheet-card}
+#### <img src='img/git-merge-svgrepo-com.svg' style='zoom:3%; padding-bottom:2px'> Трансформации данных
+
+**Фильтрация:** `.transform_filter(alt.datum.col > 10)`
+
+**Вычисление:** `.transform_calculate(new='datum.a * 2')`
+
+**Агрегация (трансформация):** `.transform_aggregate(avg='mean(col)', groupby=['cat'])`
+
+**Биннинг:** `.transform_bin('bin', field='col')`
+
+**Оконные функции:** `.transform_window(groupby=['cat'], sort=[...], ...)`
+
+**LOESS:** `.transform_loess('x', 'y', groupby=['col']).mark_line()` — сглаженная линия тренда
+
+Функции агрегации: `count`  `sum`  `mean`  `median`  `min`  `max`  `stdev`  `variance`  `q1`  `q3`  `distinct`  `valid`
+:::
+::: {.cheatsheet-card}
+#### <img src='img/cursor-svgrepo-com.svg' style='zoom:3%; padding-bottom:2px'> Интерактивность и выделения
+
+**Базовая:** `alt.interactive()` — быстрый масштаб/панорама      
+
+**Интервальный параметр:** `sel = alt.param_interval()` — выделение областью      
+
+**Точечный параметр:** `sel = alt.param_point(fields=['col'])` — выбор по клику      
+
+**Привязка к графику:** `.add_params(sel)` — прикрепляет параметры к графику      
+
+**Условный цвет:** `alt.condition(sel, 'highlight:Q', alt.value('gray'))`      
+
+**Виджеты-привязка:** `alt.param(value=50, bind=alt.binding_range(min=0, max=100))`      
+:::
+:::
+
+::: {}
+::: {.cheatsheet-card}
+#### <img src='img/git-merge-svgrepo-com.svg' style='zoom:3%; padding-bottom:2px'> Составные графики
+
+**Слой:** `c1 + c2` или `alt.layer(c1, c2)` — наложение графиков с общими или независимыми осями
+
+**Гориз. конкатенация:** `c1 | c2` или `alt.hconcat(c1, c2)` — расположение рядом по горизонтали
+
+**Верт. конкатенация:** `c1 & c2` или `alt.vconcat(c1, c2)` — расположение сверху вниз по вертикали
+
+**Многоколоночная конкатенация:** `alt.concat(c1, c2, c3, columns=2)` — произвольные графики в сетку из N колонок
+
+**Фасет:** `c.facet(row='col1:N', column='col2:N')` или `alt.facet(c, facet='col:N')` — разбиение на подграфики
+
+**Повтор:** Поля-шаблоны через `alt.repeat("row")` / `alt.repeat("column")` в кодировании, затем сопоставление с массивами через `.repeat(row=[...], column=[...])` для вывода матрицы-сетки.
+
+**Разрешение шкал:** `.resolve_scale(color='independent')` — варианты: `'shared'` или `'independent'`
+
+**Разрешение осей:** `.resolve_axis(x='independent')` — независимые диапазоны осей для каждого подграфика
+:::
+
+::: {.cheatsheet-card}
+#### <img src='img/settings-3-svgrepo-com.svg' style='zoom:3%; padding-bottom:2px'> Глобальная настройка и сохранение
+
+**Свойства:** `.properties(width, height, title, background, padding)`
+
+**Названия тем:** `alt.theme.names()` — обратите внимание на множественное число 'themes'
+
+**Включить тему:** `alt.thems.enable("dark")` 
+
+**Настройка осей:** `.configure_axis(grid=False)` — Python False с заглавной
+
+**Настройка эстетики:** `.configure_legend()`  `.configure_title()`  `.configure_view()`
+
+**Экспорт спецификации:** `.save('chart.png')`  `.save('chart.html')`  `.save('chart.json')`
+:::
+:::
+
+::::

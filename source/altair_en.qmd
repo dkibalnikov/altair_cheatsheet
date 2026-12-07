@@ -1,0 +1,201 @@
+---
+title: "<img src='https://altair-viz.github.io/_static/altair-logo-light.png' style='zoom:25%;'> Vega-Altair v6 CHEATSHEET"
+author: '<b style=" color:white;solid; background:firebrick; border-radius:2px;padding: 1px" >R</b>eset<b style="color:white; background:seagreen; border-radius:2px;padding: 1px" >L</b>ab'
+date: 06.09.2026
+abstract: |
+  *The key idea is that you are declaring links between **data columns** and visual **encoding channels**, such as the x-axis, y-axis and color. The rest of the plot details are handled automatically. Building on this declarative system, a surprising range of plots, from simple to sophisticated, can be created using a concise grammar.*
+copyright: '© 2026 ResetLab. All rights reserved.'
+lang: en-EN
+number-sections: false
+page-layout: full
+execute:
+    echo: false
+    warning: false
+comments:
+  hypothesis: 
+    theme: clean
+format: 
+  html:
+    toc: true
+    html-math-method: katex
+    theme: [default, custom.scss]
+    embed-resources: true
+    df-print: paged
+    mermaid:
+      theme: default
+---
+:::: {.columns}
+:::{.column width="50%"}
+```{python}
+#| echo: true
+#| eval: false
+import altair as alt
+
+from vega_datasets import data
+cars = data.cars()
+
+alt.Chart(cars).mark_point().encode(
+    x='Horsepower',
+    y='Miles_per_Gallon',
+    color='Origin',
+).interactive()
+```
+
+:::
+:::{.column width="5%"}
+
+:::
+:::{.column width="45%" .teaser-chart}
+```{python}
+#| echo: false
+
+import altair as alt
+
+from vega_datasets import data
+cars = data.cars()
+
+alt.Chart(cars).mark_point().encode(
+    x='Horsepower',
+    y='Miles_per_Gallon',
+    color='Origin',
+).interactive().properties(width=400, height=200)
+```
+
+:::
+::::
+---
+
+:::: {.cheatsheet-grid}
+
+::: {}
+::: {.cheatsheet-card}
+#### <img src='img/bike-svgrepo-com.svg' style='zoom:3%; padding-bottom:2px;'> Basics & Chart Creation
+**Initialize:** `alt.Chart(df).mark_*().encode()` — where `df` is a Pandas or Polars DataFrame
+
+Altair v5+ can automatically infer pandas datatypes but it's safer to make those explicit. **Main data types:**   
+- `:Q` Quantitative (numerical)   
+- `:N` Nominal (unordered categorical)   
+- `:O` Ordinal (ordered categorical)   
+- `:T` Temporal (date/time)   
+- `:G` Geojson (geographic shapes)   
+:::
+
+::: {.cheatsheet-card}
+#### <img src='img/mark-pen-svgrepo-com.svg' style='zoom:3%; padding-bottom:2px'> Marks
+
+**Basic:** `.mark_point()`  `.mark_line()`  `.mark_bar()`  `.mark_area()`  `.mark_tick()`
+
+**Advanced:** `.mark_circle()`  `.mark_square()`  `.mark_text()`  `.mark_rect()`
+
+**Statistical:** `.mark_boxplot()`  `.mark_errorbar()`  `.mark_errorband()`
+
+**Common Mark Properties**
+
+- `color` or `fill` / `stroke` — fill or outline colors
+- `opacity` — transparency (between 0 and 1)
+- `strokeWidth` — mark's border thickness
+- `size` — mark's size (area for circles, width for bars)
+
+**Mark-Specific Properties**
+
+- **Text:** `align`, `baseline`, `font`, `fontSize`, `fontWeight`.
+- **Line:** `interpolate` (e.g., `'monotone'`), `tension`.
+- **Bar:** `orientation` (e.g., `'horizontal'` or `'vertical'`), `cornerRadius`
+:::
+:::
+
+::: {}
+::: {.cheatsheet-card}
+#### <img src='img/brush-2-svgrepo-com.svg' style='zoom:3%; padding-bottom:2px'> Encodings & Aesthetics
+Placed inside `.encode()`:
+
+**Axes:** `x='col:Q'`, `y='col:N'`
+
+**Grouping:** `color`  `shape`  `size`  `detail`  `opacity`
+
+**Option setters:** `alt.X('col:Q', axis=alt.Axis(), title="Title", bin=alt.Bin(), scale=alt.Scale(), stack=True)` — same for other axis and grouping. `stack` takes `True`, `False`, `'zero'`, `'normalize'`, `'center'`
+
+**Inline faceting:** `row='col:N'`, `column='col:N'`
+
+**Tooltip:** `tooltip = alt.Tooltip('col:Q')`
+
+**Text:** `.mark_text(text='col:N')`
+
+**Sort:** `sort='-x'`  `sort=alt.EncodingSortField()`  `order`
+
+**Aggregate (inline):** `y='mean(col):Q'` or `alt.Y('col', aggregate='mean')`
+:::
+::: {.cheatsheet-card}
+#### <img src='img/git-merge-svgrepo-com.svg' style='zoom:3%; padding-bottom:2px'> Data Transformations
+
+**Filter:** `.transform_filter(alt.datum.col > 10)`
+
+**Calculate:** `.transform_calculate(new='datum.a * 2')`
+
+**Aggregate (transform):** `.transform_aggregate(avg='mean(col)', groupby=['cat'])`
+
+**Bin:** `.transform_bin('bin', field='col')`
+
+**Window:** `.transform_window(groupby=['cat'], sort=[...], ...)`
+
+**LOESS:** `.transform_loess('x', 'y', groupby=['col']).mark_line()` — smooth trend line
+
+Aggregation functions: `count`  `sum`  `mean`  `median`  `min`  `max`  `stdev`  `variance`  `q1`  `q3`  `distinct`  `valid`
+:::
+::: {.cheatsheet-card}
+#### <img src='img/cursor-svgrepo-com.svg' style='zoom:3%; padding-bottom:2px'> Interactivity & Selections
+
+**Basic:** `alt.interactive()` — quick zoom/pan shorthand      
+
+**Interval parameter:** `sel = alt.param_interval()` — brush selection      
+
+**Point parameter:** `sel = alt.param_point(fields=['col'])` — click selection      
+
+**Bind to Chart:** `.add_params(sel)` — attaches parameters to chart      
+
+**Conditional Color:** `alt.condition(sel, 'highlight:Q', alt.value('gray'))`      
+
+**Widgets Bind:** `alt.param(value=50, bind=alt.binding_range(min=0, max=100))`      
+:::
+:::
+
+::: {}
+::: {.cheatsheet-card}
+#### <img src='img/git-merge-svgrepo-com.svg' style='zoom:3%; padding-bottom:2px'> Compound Charts
+
+**Layer:** `c1 + c2` or `alt.layer(c1, c2)` — overlays charts with shared or independent axes
+
+**HConcat:** `c1 | c2` or `alt.hconcat(c1, c2)` — side-by-side horizontal alignment
+
+**VConcat:** `c1 & c2` or `alt.vconcat(c1, c2)` — top-to-bottom vertical alignment
+
+**Wrapped Concat:** `alt.concat(c1, c2, c3, columns=2)` — flows arbitrary charts into an N-column grid
+
+**Facet:** `c.facet(row='col1:N', column='col2:N')` or `alt.facet(c, facet='col:N')` — partitions subplots
+
+**Repeat:** Template fields via `alt.repeat("row")` / `alt.repeat("column")` in encodings, then map to arrays using `.repeat(row=[...], column=[...])` to output grid matrix.
+
+**Scales Resolution:** `.resolve_scale(color='independent')` — choices are `'shared'` or `'independent'`
+
+**Axis Resolution:** `.resolve_axis(x='independent')` — keeps axis ranges independent per subplot
+:::
+
+
+::: {.cheatsheet-card}
+#### <img src='img/settings-3-svgrepo-com.svg' style='zoom:3%; padding-bottom:2px'> Global Config & Saving
+
+**Properties:** `.properties(width, height, title, background, padding)`
+
+**Theme Names:** `alt.theme.names()` — note the plural 'themes'
+
+**Enable Theme:** `alt.thems.enable("dark")` 
+
+**Configure Views:** `.configure_axis(grid=False)` — capitalized Python False
+
+**Configure Aesthetics:** `.configure_legend()`  `.configure_title()`  `.configure_view()`
+
+**Export Spec:** `.save('chart.png')`  `.save('chart.html')`  `.save('chart.json')`
+:::
+:::
+
+::::

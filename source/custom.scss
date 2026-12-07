@@ -1,0 +1,92 @@
+/*-- scss:defaults --*/
+
+// fonts
+$font-family-sans-serif: "Nunito", "Nunito", Nunito,
+  Nunito, serif !default;
+
+// colors
+$body-bg: #F0F0F0 !default;
+$body-color: #455260 !default;
+$link-color: firebrick !default;
+$selection-bg: #26351c !default;
+$code-color: firebrick !default;
+$code-bg: #f8f7f9 !default;
+
+// headings
+$presentation-heading-font: "Nunito", "Nunito", Nunito,
+  Nunito, serif !default;
+$presentation-heading-color: #455260 !default;
+
+/*-- scss:rules --*/
+
+.reveal a {
+  line-height: 1.3em;
+}
+
+/* Rounded corners for teaser chart */
+.teaser-chart .vega-embed {
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+/* Cheatsheet grid */
+.cheatsheet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+
+  > * {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Cheatsheet section cards */
+.cheatsheet-card {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 5px;
+  padding: 0.4rem 0.5rem;
+  margin-bottom: 0.3rem;
+  line-height: 1.5;
+
+  h4 {
+    margin-top: 0;
+    margin-bottom: 0.4rem;
+    color: #455260;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid #dee2e6;
+  }
+
+  p {
+    margin: 0.15rem 0;
+    font-size: 0.7rem;
+  }
+
+  code {
+    font-size: 0.68rem;
+    background: $code-bg;
+    color: $code-color;
+    padding: 0.1rem 0.3rem;
+    border-radius: 3px;
+  }
+
+  ul {
+    padding-left: 1rem;
+    margin: 0.15rem 0;
+  }
+
+  li {
+    font-size: 0.7rem;
+    margin-bottom: 0.08rem;
+  }
+
+  strong {
+    color: #455260;
+    font-size: 0.7rem;
+  }
+}

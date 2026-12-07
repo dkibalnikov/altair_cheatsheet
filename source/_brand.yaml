@@ -1,0 +1,20 @@
+typography:
+  fonts:
+    - family: Nunito
+      source: google
+  base: Nunito
+  headings: Nunito
+
+color: 
+  success: "seagreen"
+  danger: "firebrick"
+  background: "#f8f7f9"
+  foreground: "#455260"
+  primary: "#FFFFFF"
+  
+# defaults:
+#   bootstrap:
+#     rules: |
+#       .navbar {
+#         border-bottom: 0.5px solid firebrick;
+#       }
